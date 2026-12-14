@@ -14,6 +14,47 @@ MUTED = "#A0A0A0"
 BORDER = "#404040"
 
 
+def is_running_as_admin():
+    try:
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except Exception:
+        return False
+
+
+def restart_as_admin():
+    if is_running_as_admin():
+        return
+
+    if getattr(sys, "frozen", False):
+        executable = sys.executable
+        parameters = subprocess.list2cmdline(sys.argv[1:])
+    else:
+        executable = sys.executable
+        parameters = subprocess.list2cmdline([os.path.abspath(sys.argv[0]), *sys.argv[1:]])
+
+    result = ctypes.windll.shell32.ShellExecuteW(
+        None,
+        "runas",
+        executable,
+        parameters,
+        None,
+        1
+    )
+
+    if result <= 32:
+        ctypes.windll.user32.MessageBoxW(
+            None,
+            "Administrator access is required to run this app.",
+            APP_TITLE,
+            0x10
+        )
+
+    sys.exit(0)
+
+
+restart_as_admin()
+
+
 def resource_path(relative_path):
     base_path = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
     return os.path.join(base_path, relative_path)
