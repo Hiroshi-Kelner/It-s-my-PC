@@ -5,7 +5,8 @@ It provides a small Tkinter interface for applying ownership and access-control
 changes recursively to a selected folder.
 
 ## Download
-You can either clone the Git repository or download it straight from the python releases page. 
+
+You can either clone the Git repository or download it straight from the [GitHub releases]([https://github.com/Hiroshi-Kelner/It-s-my-PC/releases) page. 
 
 ## Features
 
